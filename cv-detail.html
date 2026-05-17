@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Détail</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/icone.jpeg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ─── LOGO ─── -->
+  <a href="index.html" class="logo-metallique">
+    <img src="assets/images/icone.jpg" alt="Logo" class="logo-img">
+  </a>
+
+  <!-- ─── EN-TÊTE ─── -->
+  <header class="cv-header">
+    <a href="index.html" class="back-btn" data-fr="← RETOUR" data-en="← BACK">← RETOUR</a>
+    <div class="cv-member-name" id="detail-nom">Chargement…</div>
+    <div class="header-actions">
+      <button class="lang-btn cv-lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn cv-lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn btn-theme" title="Toggle Theme">🌓</button>
+    </div>
+  </header>
+
+  <!-- ─── PRINCIPAL ─── -->
+  <main class="cv-main">
+
+    <!-- Section vidéo (affichée uniquement si une vidéo existe) -->
+    <section class="video-section" id="detail-video-section" style="display: none;">
+      <video id="mainVideo" class="cv-video" controls style="display: block;"></video>
+      <nav class="video-nav">
+        <button class="nav-chip" data-time="0" data-fr="Introduction" data-en="Introduction">Introduction</button>
+        <button class="nav-chip" data-time="10" data-fr="Parcours Académique" data-en="Academic Background">Parcours
+          Académique</button>
+        <button class="nav-chip" data-time="20" data-fr="Parcours Professionnel"
+          data-en="Professional Background">Parcours Professionnel</button>
+        <button class="nav-chip" data-time="30" data-fr="Centre d'intérêt" data-en="Interests">Centre
+          d'intérêt</button>
+      </nav>
+      <!-- Section audio (affichée uniquement si un audio existe) -->
+      <div class="audio-section" id="detail-audio-section" style="display: none; margin-top: 1.5rem; text-align: center;">
+        <p data-fr="Présentation Audio" data-en="Audio Presentation" style="margin-bottom: 0.5rem; font-weight: 500;">
+          Présentation Audio</p>
+        <audio id="detail-audio" controls style="width: 100%; max-width: 400px; border-radius: 8px;"></audio>
+      </div>
+    </section>
+
+    <!-- GRILLE CV -->
+    <div class="cv-grid">
+
+      <!-- BARRE LATÉRALE -->
+      <aside class="cv-sidebar">
+        <div class="profile-card">
+          <div id="detail-photo-container">
+            <!-- Photo ou initiales injectées ici -->
+          </div>
+          <h3 data-fr="Contact" data-en="Contact">Contact</h3>
+          <div class="contact-info" id="detail-contact">
+            <!-- Contact injecté ici -->
+          </div>
+          <h3 data-fr="Compétences" data-en="Skills">Compétences</h3>
+          <div class="tag-group" id="detail-competences">
+            <!-- Compétences injectées ici -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENU -->
+      <section>
+        <div class="cv-section" id="detail-profil-section">
+          <h2 data-fr="Profil Professionnel" data-en="Professional Profile">Profil Professionnel</h2>
+          <p id="detail-profil"></p>
+        </div>
+
+        <div class="cv-section" id="detail-experience-section" style="display: none;">
+          <h2 data-fr="Expériences" data-en="Experience">Expériences</h2>
+          <div class="cv-item">
+            <p id="detail-experience"></p>
+          </div>
+        </div>
+
+        <div class="cv-section" id="detail-formation-section" style="display: none;">
+          <h2 data-fr="Formation" data-en="Education">Formation</h2>
+          <div class="cv-item">
+            <p id="detail-formation"></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer" data-fr="© 2026 Groupe 7 — ICT4D, Université de Yaoundé I"
+    data-en="© 2026 Group 7 — ICT4D, University of Yaoundé I">© 2026 Groupe 7 — ICT4D, Université de Yaoundé I</footer>
+
+  <!-- Scripts : db.js et crud.js nécessaires pour lire les données IndexedDB -->
+  <script src="js/db.js"></script>
+  <script src="js/crud.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Script spécifique pour charger les données du CV -->
+  <script>
+    (function () {
+
+      // Récupérer l'ID depuis l'URL
+      var params = new URLSearchParams(window.location.search);
+      var idParam = params.get('id');
+
+      if (!idParam) {
+        document.getElementById('detail-nom').textContent = 'Aucun CV sélectionné';
+        return;
+      }
+
+      var cvId = parseInt(idParam, 10);
+
+      // Charger le CV depuis IndexedDB
+      lireCvParId(cvId).then(function (cv) {
+
+        // ─── Titre de la page ───
+        document.title = 'CV — ' + cv.nom;
+        document.getElementById('detail-nom').textContent = cv.nom;
+
+        // ─── Photo ou avatar ───
+        var photoContainer = document.getElementById('detail-photo-container');
+        if (cv.photo) {
+          photoContainer.innerHTML = '<img src="' + cv.photo + '" class="profile-img" alt="' + cv.nom + '">';
+        } else {
+          var initiales = cv.nom.split(' ').map(function (m) { return m[0]; }).join('').substring(0, 2).toUpperCase();
+          photoContainer.innerHTML = '<div class="avatar-initiales" style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;font-weight:700;margin:0 auto 1rem;">' + initiales + '</div>';
+        }
+
+        // ─── Contact ───
+        var contactHTML = '';
+        if (cv.email) contactHTML += '<div>📧 ' + cv.email + '</div>';
+        if (cv.telephone) contactHTML += '<div>📞 ' + cv.telephone + '</div>';
+        if (!cv.email && !cv.telephone) contactHTML = '<div>Aucune information de contact</div>';
+        document.getElementById('detail-contact').innerHTML = contactHTML;
+
+        // ─── Compétences ───
+        var compHTML = '';
+        if (cv.competences) {
+          cv.competences.split(',').forEach(function (c) {
+            compHTML += '<span class="tag">' + c.trim() + '</span>';
+          });
+        } else {
+          compHTML = '<span class="tag">Non renseigné</span>';
+        }
+        document.getElementById('detail-competences').innerHTML = compHTML;
+
+        // ─── Profil ───
+        document.getElementById('detail-profil').textContent = cv.profil || 'Profil non renseigné.';
+
+        // ─── Expérience ───
+        if (cv.experience) {
+          document.getElementById('detail-experience-section').style.display = '';
+          document.getElementById('detail-experience').textContent = cv.experience;
+        }
+
+        // ─── Formation ───
+        if (cv.formation) {
+          document.getElementById('detail-formation-section').style.display = '';
+          document.getElementById('detail-formation').textContent = cv.formation;
+        }
+
+        // ─── Vidéo ───
+        if (cv.video) {
+          document.getElementById('detail-video-section').style.display = '';
+          document.getElementById('mainVideo').src = cv.video;
+        }
+
+        // ─── Audio ───
+        if (cv.audio) {
+          document.getElementById('detail-audio-section').style.display = '';
+          document.getElementById('detail-audio').src = cv.audio;
+        }
+
+      }).catch(function (err) {
+        console.error('Erreur chargement CV :', err);
+        document.getElementById('detail-nom').textContent = 'CV introuvable';
+      });
+
+    })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="DevOps 70+— Présentation de notre équipe ICT4D, découvrez nos parcours et compétences.">
+  <title>DevOps 70+ | CV MasterFlow</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/icone.jpeg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ─── LOGO ─── -->
+  <a href="index.html" class="logo-metallique">
+    <img src="assets/images/icone.jpg" alt="Logo CV MasterFlow" class="logo-img">
+  </a>
+
+  <!-- ─── SÉLECTEUR DE LANGUE ─── -->
+  <div class="lang-selector-container">
+    <div class="lang-selector">
+      <button class="lang-btn active" id="btn-fr">FR</button>
+      <button class="lang-btn" id="btn-en">EN</button>
+      <button class="lang-btn btn-theme" title="Toggle Theme">🌓</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--                  EN-TÊTE                  -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-tag" data-fr="Présentation — Groupe Projet" data-en="Presentation — Project Group">Présentation —
+      Groupe Projet</div>
+    <h1 class="hero-title"><em>DevOps 70+</em></h1>
+    <p class="hero-sub" data-fr="Des profils, une vision commune — découvrez nos parcours, compétences et projets."
+      data-en="Multiple profiles, one shared vision — discover our backgrounds, skills and projects.">Des profils, une
+      vision commune — découvrez nos parcours, compétences et projets.</p>
+    <div class="hero-line"></div>
+    <div class="members-count">08</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--             NAVIGATION DE FILTRE        -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="team-nav" id="team-nav">
+    <button class="filter-btn active" data-filter="all" data-fr="Tous" data-en="All">Tous</button>
+    <button class="filter-btn" data-filter="herco">Flore</button>
+    <button class="filter-btn" data-filter="noe">Noé</button>
+    <button class="filter-btn" data-filter="delvira">Delvira</button>
+    <button class="filter-btn" data-filter="junior">Junior</button>
+    <button class="filter-btn" data-filter="kayla">Beatrice</button>
+    <button class="filter-btn" data-filter="pharel">Pharel</button>
+    <button class="filter-btn" data-filter="benito">Benito</button>
+    <button class="filter-btn" data-filter="naomi">Naomi</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--             GRILLE DE L'ÉQUIPE          -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="team-grid" id="teamGrid">
+    <!-- Les cartes sont chargées dynamiquement depuis IndexedDB -->
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--        GESTION DES CVs (CRUD)          -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="crud-section" id="crud-section">
+
+    <div class="crud-header">
+      <h2 class="crud-titre" data-fr="Gestion des CVs" data-en="CV Management">Gestion des CVs</h2>
+      <p class="crud-sous-titre" data-fr="Ajouter, modifier ou supprimer un CV depuis la base locale."
+        data-en="Add, edit or delete a CV from the local database.">
+        Ajouter, modifier ou supprimer un CV depuis la base locale.
+      </p>
+      <button class="btn-ajouter-cv" id="btn-ouvrir-form" data-fr="+ Nouveau CV" data-en="+ New CV">+ Nouveau CV</button>
+    </div>
+
+    <!-- Panneau latéral du formulaire -->
+    <div class="panneau-form" id="panneau-form">
+      <div class="panneau-form-contenu">
+
+        <div class="panneau-form-entete">
+          <h3 id="titre-form">Ajouter un CV</h3>
+          <button class="btn-fermer" id="btn-fermer-form">✕</button>
+        </div>
+
+        <form id="form-cv">
+          <input type="hidden" id="cv-id">
+          <input type="hidden" id="cv-cle-membre">
+
+          <div class="champ-groupe">
+            <label for="cv-nom" data-fr="Nom complet" data-en="Full name">Nom complet</label>
+            <input type="text" id="cv-nom" required placeholder="Ex : Junior Tchouala">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-role" data-fr="Rôle / Spécialité" data-en="Role / Specialty">Rôle / Spécialité</label>
+            <input type="text" id="cv-role" required placeholder="Ex : Développeur Full-Stack">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-email">Email</label>
+            <input type="email" id="cv-email" required placeholder="Ex : nom@email.com">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-telephone" data-fr="Téléphone" data-en="Phone">Téléphone</label>
+            <input type="tel" id="cv-telephone" placeholder="Ex : 655 00 00 00">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-competences" data-fr="Compétences" data-en="Skills">Compétences</label>
+            <textarea id="cv-competences" rows="2" placeholder="Ex : Python, Django, Flutter"></textarea>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-profil" data-fr="Profil" data-en="Profile">Profil</label>
+            <textarea id="cv-profil" rows="3" placeholder="Décrivez brièvement le profil..."></textarea>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-formation" data-fr="Formation" data-en="Education">Formation</label>
+            <textarea id="cv-formation" rows="2" placeholder="Ex : Licence 2 — Université de Yaoundé I"></textarea>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-experience" data-fr="Expérience" data-en="Experience">Expérience</label>
+            <textarea id="cv-experience" rows="2" placeholder="Ex : Stage chez XYZ, Projet NB EasyPay"></textarea>
+          </div>
+
+          <!-- Fichiers médias -->
+          <div class="champ-groupe">
+            <label for="cv-photo" data-fr="Photo de profil" data-en="Profile photo">Photo de profil</label>
+            <input type="file" id="cv-photo" accept="image/*" class="input-fichier">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-video" data-fr="Vidéo de présentation" data-en="Presentation video">Vidéo de présentation</label>
+            <input type="file" id="cv-video" accept="video/*" class="input-fichier">
+          </div>
+
+          <div class="champ-groupe">
+            <label for="cv-audio" data-fr="Audio de présentation" data-en="Presentation audio">Audio de présentation</label>
+            <input type="file" id="cv-audio" accept="audio/*" class="input-fichier">
+          </div>
+
+          <button type="submit" class="btn-enregistrer" data-fr="Enregistrer" data-en="Save">Enregistrer</button>
+        </form>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── PIED DE PAGE ─── -->
+  <footer class="footer" data-fr="© 2026 Groupe 7 — ICT4D, Université de Yaoundé I"
+    data-en="© 2026 Group 7 — ICT4D, University of Yaoundé I">
+    © 2026 Groupe 7 — ICT4D, Université de Yaoundé I
+  </footer>
+
+  <!-- Scripts : db.js et crud.js chargés avant app.js -->
+  <script src="js/db.js"></script>
+  <script src="js/crud.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "none",
+    "outDir": "./js",
+    "rootDir": "./ts",
+    "strict": false,
+    "noEmit": false,
+    "sourceMap": false,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["ts/**/*.ts"]
+}
